@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - Randi Pratama</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{display:flex;min-height:100vh}
+  .sidebar{width:270px;background:#0F172A;color:white;padding:25px 15px}
+  .sidebar a{display:block;color:white;text-decoration:none;padding:13px 12px;border-radius:8px;margin-bottom:5px;cursor:pointer}
+  .sidebar a:hover,.sidebar a.aktif{background:#2563EB}
+  .konten{flex:1;background:#F1F5F9;padding:30px}
+  .card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.1);margin-top:15px}
+  .halaman{display:none}
+  .halaman.tampil{display:block}
+  input,select{width:100%;padding:11px;margin:8px 0;border:1px solid #CBD5E1;border-radius:8px}
+  button{background:#2563EB;color:white;padding:11px 20px;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
+  button.hapus{background:#DC2626;padding:6px 12px}
+  table{width:100%;border-collapse:collapse;margin-top:12px}
+  th,td{border:1px solid #E2E8F0;padding:10px;text-align:left}
+  th{background:#0F172A;color:white}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <a onclick="showPage('beranda',this)" class="aktif">🏠 Beranda</a>
+  <a onclick="showPage('profile',this)">👤 Profile</a>
+  <a onclick="showPage('krs',this)">📄 Kartu Rencana Studi</a>
+  <a onclick="showPage('nilai',this)">📊 Nilai</a>
+  <a onclick="showPage('password',this)">🔒 Ganti Password</a>
+  <a onclick="showPage('logout',this)">🚪 Logout</a>
+</div>
+
+<div class="konten">
+
+  <!-- 1. BERANDA -->
+  <div id="beranda" class="halaman tampil">
+    <h2 id="ucapan">Selamat Datang</h2>
+    <p>Halo, Randi Pratama - 2402011026</p>
+    <div class="card"><h3>Dashboard Mahasiswa</h3><p style="margin-top:10px">Nama: Randi Pratama<br>NIM: 2402011026<br>Jurusan: Teknik Informatika Semester 5<br>Kampus: UNDHARI - Ampalau</p></div>
+  </div>
+
+  <!-- 2. PROFILE -->
+  <div id="profile" class="halaman">
+    <h2>Profile Saya</h2>
+    <div class="card">
+      <p><b>Nama:</b> Randi Pratama</p><p><b>NIM:</b> 2402011026</p><p><b>Jurusan:</b> Teknik Informatika</p><p><b>Semester:</b> 5</p><p><b>Kampus:</b> UNDHARI</p><p><b>Alamat:</b> Ampalau</p><br>
+      <input id="editNama" value="Randi Pratama" placeholder="Nama Baru">
+      <button onclick="simpanProfile()">Simpan Profile</button>
+      <p id="pesanProfile" style="margin-top:10px;color:green"></p>
+    </div>
+  </div>
+
+  <!-- 3. KRS -->
+  <div id="krs" class="halaman">
+    <h2>Kartu Rencana Studi - Semester 5</h2>
+    <div class="card">
+      <label>Pilih Mata Kuliah</label>
+      <select id="matkulKRS">
+        <option>Pemrograman Web</option>
+        <option>Basis Data</option>
+        <option>Jaringan Komputer</option>
+        <option>Desain Interface</option>
+        <option>Kecerdasan Buatan</option>
+      </select>
+      <button onclick="tambahKRS()">+ Ambil Matkul</button>
+      <ul id="listKRS" style="margin-top:15px;line-height:2"></ul>
+    </div>
+  </div>
+
+  <!-- 4. NILAI - BISA ISI NILAI -->
+  <div id="nilai" class="halaman">
+    <h2>Input Nilai</h2>
+    <div class="card">
+      <input id="namaMK" placeholder="Nama Mata Kuliah, contoh: Pemrograman Web">
+      <input id="nilaiMK" type="number" placeholder="Nilai Angka, contoh: 85">
+      <button onclick="tambahNilai()">+ Simpan Nilai</button>
+      <table>
+        <thead><tr><th>Mata Kuliah</th><th>Nilai</th><th>Huruf</th><th>Aksi</th></tr></thead>
+        <tbody id="tabelNilai">
+          <tr><td>Pemrograman Web</td><td>90</td><td>A</td><td><button class="hapus" onclick="this.parentElement.parentElement.remove()">Hapus</button></td></tr>
+          <tr><td>Desain Interface</td><td>85</td><td>A</td><td><button class="hapus" onclick="this.parentElement.parentElement.remove()">Hapus</button></td></tr>
+        </tbody>
+      </table>
+      <p id="rata" style="margin-top:12px;font-weight:bold">Rata-rata: 87.5</p>
+    </div>
+  </div>
+
+  <!-- 5. GANTI PASSWORD -->
+  <div id="password" class="halaman">
+    <h2>Ganti Password</h2>
+    <div class="card">
+      <input type="password" id="passLama" placeholder="Password Lama">
+      <input type="password" id="passBaru" placeholder="Password Baru">
+      <button onclick="gantiPass()">Ganti Password</button>
+      <p id="pesanPass" style="margin-top:10px"></p>
+    </div>
+  </div>
+
+  <!-- 6. LOGOUT -->
+  <div id="logout" class="halaman">
+    <h2>Logout</h2>
+    <div class="card"><p>Kamu yakin mau keluar?</p><br><button onclick="alert('Berhasil Logout, sampai jumpa Randi!')">Ya, Logout</button></div>
+  </div>
+
+</div>
+
+<script>
+  // Ucapan otomatis Pertemuan 12
+  let jam = new Date().getHours();
+  let u = jam < 10 ? "Selamat Pagi" : jam < 15 ? "Selamat Siang" : jam < 18 ? "Selamat Sore" : "Selamat Malam";
+  document.getElementById("ucapan").innerHTML = u + ", Randi Pratama";
+
+  // Pindah halaman
+  function showPage(id, el){
+    document.querySelectorAll('.halaman').forEach(h => h.classList.remove('tampil'));
+    document.getElementById(id).classList.add('tampil');
+    document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('aktif'));
+    el.classList.add('aktif');
+  }
+  function simpanProfile(){
+    document.getElementById("pesanProfile").innerHTML = "Profile berhasil disimpan! Nama baru: " + document.getElementById("editNama").value;
+  }
+  function tambahKRS(){
+    let mk = document.getElementById("matkulKRS").value;
+    let li = document.createElement("li");
+    li.innerHTML = "✅ " + mk;
+    document.getElementById("listKRS").appendChild(li);
+  }
+  function getHuruf(n){
+    if(n>=85) return "A"; if(n>=70) return "B"; if(n>=60) return "C"; if(n>=50) return "D"; return "E";
+  }
+  function tambahNilai(){
+    let mk = document.getElementById("namaMK").value;
+    let n = document.getElementById("nilaiMK").value;
+    if(mk=="" || n==""){ alert("Isi dulu Mata Kuliah dan Nilai!"); return; }
+    let tr = document.createElement("tr");
+    tr.innerHTML = `<td>${mk}</td><td>${n}</td><td>${getHuruf(n)}</td><td><button class="hapus" onclick="this.parentElement.parentElement.remove()">Hapus</button></td>`;
+    document.getElementById("tabelNilai").appendChild(tr);
+    document.getElementById("namaMK").value=""; document.getElementById("nilaiMK").value="";
+  }
+  function gantiPass(){
+    let baru = document.getElementById("passBaru").value;
+    if(baru.length < 6){ document.getElementById("pesanPass").innerHTML = "❌ Password baru minimal 6 karakter!"; document.getElementById("pesanPass").style.color="red"; }
+    else{ document.getElementById("pesanPass").innerHTML = "✅ Password berhasil diganti!"; document.getElementById("pesanPass").style.color="green"; }
+  }
+</script>
+</body>
+</html>

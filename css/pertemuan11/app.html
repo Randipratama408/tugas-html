@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Dashboard Mahasiswa</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="d-flex" id="wrapper">
+
+  <!-- SIDEBAR -->
+  <div id="sidebar">
+    <h4 class="fw-bold mb-4">🎓 SIAKAD</h4>
+    <ul class="nav flex-column">
+      <li class="nav-item"><a class="nav-link aktif" onclick="showPage('beranda',this)"><i class="fa-solid fa-house"></i> Beranda</a></li>
+      <li class="nav-item"><a class="nav-link" onclick="showPage('profile',this)"><i class="fa-solid fa-user"></i> Profile</a></li>
+      <li class="nav-item"><a class="nav-link" onclick="showPage('krs',this)"><i class="fa-solid fa-file-lines"></i> Kartu Rencana Studi</a></li>
+      <li class="nav-item"><a class="nav-link" onclick="showPage('nilai',this)"><i class="fa-solid fa-star"></i> Nilai</a></li>
+      <li class="nav-item"><a class="nav-link" onclick="showPage('password',this)"><i class="fa-solid fa-lock"></i> Ganti Password</a></li>
+    </ul>
+
+    <div class="profile-bawah">
+      <img src="https://i.pravatar.cc/40?img=12">
+      <div><b>Randi Pratama</b><br><small>2402011026</small></div>
+    </div>
+  </div>
+
+  <!-- KONTEN -->
+  <div id="content">
+    <!-- BERANDA -->
+    <div id="beranda" class="halaman tampil">
+      <div class="d-flex justify-content-between align-items-center">
+        <h2 class="fw-bold">Dashboard</h2>
+        <div class="d-flex gap-2">
+          <input class="form-control" placeholder="🔍 Cari...">
+          <img src="https://i.pravatar.cc/40?img=12" class="rounded-circle">
+        </div>
+      </div>
+
+      <div class="card-selamat mt-4">
+        <div>
+          <h3>Selamat Datang, <b>Randi Pratama</b> 👋</h3>
+          <p>Selamat datang kembali di Sistem Informasi Akademik. Semoga harimu menyenangkan!</p>
+          <button class="btn btn-light fw-bold">Lihat Jadwal →</button>
+        </div>
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" width="120">
+      </div>
+
+      <div class="row mt-4">
+        <div class="col-md-3"><div class="card-stat"><small>IPK</small><h3>3.85</h3><span class="text-success">▲ 0.15 dari semester lalu</span></div></div>
+        <div class="col-md-3"><div class="card-stat"><small>Total SKS</small><h3>120</h3><span class="text-success">▲ 20 SKS semester ini</span></div></div>
+        <div class="col-md-3"><div class="card-stat"><small>Mata Kuliah</small><h3>8</h3><span>Semester 5</span></div></div>
+        <div class="col-md-3"><div class="card-stat"><small>Semester</small><h3>5 / 8</h3><span class="text-primary">62% Selesai</span></div></div>
+      </div>
+    </div>
+
+    <!-- HALAMAN LAIN -->
+    <div id="profile" class="halaman"><h2>Profile</h2><div class="card p-4 mt-3">Nama: Randi Pratama<br>NIM: 2402011026<br>Jurusan: Teknik Informatika</div></div>
+    <div id="krs" class="halaman"><h2>Kartu Rencana Studi</h2><div class="card p-4 mt-3">Daftar Mata Kuliah Semester 5</div></div>
+    <div id="nilai" class="halaman"><h2>Nilai</h2><div class="card p-4 mt-3">Nilai kamu di sini</div></div>
+    <div id="password" class="halaman"><h2>Ganti Password</h2><div class="card p-4 mt-3">Form ganti password</div></div>
+  </div>
+</div>
+
+<script>
+function showPage(id, el){
+  document.querySelectorAll('.halaman').forEach(h=>h.classList.remove('tampil'));
+  document.getElementById(id).classList.add('tampil');
+  document.querySelectorAll('#sidebar .nav-link').forEach(a=>a.classList.remove('aktif'));
+  el.classList.add('aktif');
+}
+</script>
+</body>
+</html>

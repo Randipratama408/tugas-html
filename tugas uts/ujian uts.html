@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Mata Kuliah</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f6f9;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse; /* border tidak dobel */
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            background-color: white;
+        }
+
+        th, td {
+            border: 1px solid #333;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+        }
+
+        /* Warna berbeda ganjil genap */
+        tbody tr:nth-child(odd) {
+            background-color: #ffffff;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #eaf2ff;
+        }
+
+        /* Kursor berubah & warna berubah saat hover */
+        tbody tr {
+            cursor: pointer; /* kursor berubah jadi tangan */
+            transition: background-color 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background-color: #ffeaa7; /* warna saat kursor di atas baris */
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Daftar Mata Kuliah</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Kode Matakuliah</th>
+                <th>Nama Matakuliah</th>
+                <th>Jumlah SKS</th>
+                <th>Semester</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>IF101</td>
+                <td>Algoritma dan Pemrograman</td>
+                <td>3</td>
+                <td>1</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>IF102</td>
+                <td>Basis Data</td>
+                <td>3</td>
+                <td>2</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>IF201</td>
+                <td>Pemrograman Web</td>
+                <td>3</td>
+                <td>3</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>IF202</td>
+                <td>Struktur Data</td>
+                <td>4</td>
+                <td>3</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>IF301</td>
+                <td>Sistem Operasi</td>
+                <td>3</td>
+                <td>4</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
